@@ -1,0 +1,40 @@
+# MADMYTH Architecture Decision Log (ADRs)
+
+Key engineering decisions frozen during Phase 1 and Phase 2. Do not reverse without updating this log and the Security/Architecture docs.
+
+---
+
+## ADR-001: Manual UPI QR + Admin Confirmation for MVP (No Payment Gateway)
+- **Status**: Accepted
+- **Decision**: MVP does not integrate Razorpay or any third-party payment gateway SDK. Customers pay via UPI QR / VPA and upload proof; operations staff manually verify and confirm payments.
+- **Consequences**: Zero gateway SDKs and zero Razorpay environment variables exist in the codebase. Payment verification logic will sit behind a TypeScript interface in Phase 9 so a gateway can be introduced later without rewriting order flows.
+
+## ADR-002: Strict Route-Group Isolation & 3D Boundary
+- **Status**: Accepted
+- **Decision**: App Router routes are partitioned into `(marketing)`, `(shop)`, `(auth)`, `(account)`, and `(admin)/admin`. Only `(marketing)` (and future `src/components/scene/*`) may import `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, `gsap`, or `lenis`.
+- **Consequences**: Enforced at lint time via ESLint `no-restricted-imports` in `eslint.config.mjs`. Commerce, account, and admin bundles stay lean and fast on mobile Indian networks.
+
+## ADR-003: Exact Integer Paise for All Money Values (INR Only)
+- **Status**: Accepted
+- **Decision**: All monetary values across Postgres (`BIGINT`), API payloads, and UI formatting use exact integer paise (1 INR = 100 paise) via `src/lib/money.ts`. Floating-point currency math is disallowed.
+- **Consequences**: Eliminates rounding drift on advance/balance splits, discounts, and reconciliation.
+
+## ADR-004: 3D/Motion Libraries Installed in Phase 2, Unused Until Marketing 3D Phase
+- **Status**: Accepted
+- **Decision**: Verified React 19-compatible versions (`three@0.187.0`, `@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9`, `@react-three/rapier@2.2.0`, `gsap@3.15.1`, `lenis@1.3.30`, `framer-motion@15.0.2`, `zustand@5.1.0`) are pinned in `package.json` now to lock dependency compatibility early, while remaining completely unimported in Phase 2.
+- **Consequences**: Zero KB impact on Phase 2 production client chunks (verified in CI).
+
+## ADR-005: Four Isolated Supabase Clients & Service-Role Guardrails
+- **Status**: Accepted
+- **Decision**: Supabase access is split into `browser.ts` (anon), `server.ts` (cookie SSR), `middleware.ts` (session refresh via `auth.getUser()`), and `admin.ts` (service-role, `import "server-only"`). ESLint blocks importing `admin.ts` or `env.server.ts` in `src/components/**` and `src/hooks/**`, and CI greps `.next/static/` for leaks.
+- **Consequences**: Eliminates accidental service-role exposure in client bundles. Coarse route gating lives in the proxy layer; real RBAC stays in Server Components/Actions + PostgreSQL RLS.
+
+## ADR-006: Next.js 16 `src/proxy.ts` Network Boundary
+- **Status**: Accepted
+- **Decision**: Next.js 16 renamed the root `middleware.ts` convention to `src/proxy.ts` (`export async function proxy(request: NextRequest)`). Session refresh logic remains modularized in `src/lib/supabase/middleware.ts` and is called by `src/proxy.ts`.
+- **Consequences**: Avoids Next.js 16 deprecation warnings while keeping the planned `src/lib/supabase/middleware.ts` module structure intact.
+
+## ADR-007: TypeScript Strictness & `exactOptionalPropertyTypes`
+- **Status**: Accepted
+- **Decision**: `tsconfig.json` enables `strict`, `noImplicitAny`, `strictNullChecks`, and `noUncheckedIndexedAccess`. `exactOptionalPropertyTypes` is intentionally omitted because Radix UI, `react-hook-form`, and Next.js route prop types emit incompatibilities with strict optional undefined assignment.
+- **Consequences**: Keeps strict null and indexed-access safety without forcing unsafe type casts around third-party UI primitives.

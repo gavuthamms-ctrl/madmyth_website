@@ -1,8 +1,32 @@
+# Dependencies
 node_modules/
+
+# Next.js build outputs
+.next/
+out/
 build/
 dist/
-coverage/
-.DS_Store
-*.log
+
+# Environment variables (commit .env.example ONLY)
 .env*
 !.env.example
+
+# Testing & coverage artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Supabase local temp state
+supabase/.temp/
+supabase/.branches/
+
+# Vercel
+.vercel/
+
+# OS & logs
+.DS_Store
+*.log
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
