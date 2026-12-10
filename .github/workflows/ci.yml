@@ -56,18 +56,52 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Verify service-role key and 3D libs are absent from client chunks
+      - name: Verify service-role key absence and 3D route isolation
         run: |
-          if grep -rn "SUPABASE_SERVICE_ROLE_KEY" .next/static/; then
-            echo "ERROR: SUPABASE_SERVICE_ROLE_KEY leaked into client static bundle"
+          if grep -rnE "SUPABASE_SERVICE_ROLE_KEY|createAdminClient" .next/static/; then
+            echo "ERROR: Restricted server secret or admin client leaked into client static bundle"
             exit 1
           fi
-          if grep -rnE "createAdminClient|@react-three/fiber|@react-three/rapier" .next/static/; then
-            echo "ERROR: Restricted server or unused 3D module found in Phase 2 client bundle"
-            exit 1
-          fi
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            function walk(dir) {
+              let out = [];
+              if (!fs.existsSync(dir)) return out;
+              for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, e.name);
+                if (e.isDirectory()) out = out.concat(walk(p));
+                else out.push(p);
+              }
+              return out;
+            }
+            const chunkSig = /THREE\.WebGLRenderer|WebGLProgram|@react-three|dimforge|rapier3d|ScrollTrigger|lenis-smooth/;
+            const threeDChunks = walk(".next/static/chunks")
+              .filter((f) => f.endsWith(".js") || f.endsWith(".wasm"))
+              .filter((f) => chunkSig.test(fs.readFileSync(f, "utf8")))
+              .map((f) => path.basename(f));
+            const manifests = walk(".next/server/app").filter((f) =>
+              f.endsWith("_client-reference-manifest.js"),
+            );
+            const leaks = [];
+            for (const m of manifests) {
+              const rel = path.relative(".next/server/app", m);
+              if (rel.startsWith("(marketing)" + path.sep)) continue;
+              const txt = fs.readFileSync(m, "utf8");
+              const hitChunks = threeDChunks.filter((c) => txt.includes(c));
+              const hitMod = /components\/scene|@react-three|rapier|lenis|gsap/.test(txt);
+              if (hitChunks.length || hitMod) {
+                leaks.push({ route: rel, hitChunks, hitMod });
+              }
+            }
+            if (leaks.length) {
+              console.error("ERROR: 3D/scroll modules leaked into non-marketing routes:", leaks);
+              process.exit(1);
+            }
+            console.log("Route-level 3D isolation passed across", manifests.length, "route manifests.");
+          '
 
-      - name: Dependency audit (report only in Phase 2)
+      - name: Dependency audit (report only)
         run: npm audit --audit-level=high
         continue-on-error: true
 

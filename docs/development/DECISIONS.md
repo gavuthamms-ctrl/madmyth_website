@@ -63,3 +63,24 @@ Key engineering decisions frozen during Phase 1 and Phase 2. Do not reverse with
 - **Status**: Accepted
 - **Decision**: Elevated surfaces, cards, popovers, dialogs, and drawers are separated strictly with 1px hairline borders (`border-border` / `--mm-line`) and solid fixed-opacity scrims (`bg-overlay` / `--mm-overlay`). `shadow-*` and `backdrop-blur-*` are prohibited across the codebase.
 - **Consequences**: Keeps rendering crisp and fast on low-end mobile GPUs while maintaining the technical drafting-instrument aesthetic.
+
+## ADR-013: Persistent `(marketing)` Canvas + Procedural Placeholder Hero Contract
+- **Status**: Accepted
+- **Decision**: Mount one persistent `<Canvas>` (`ssr: false`, deferred after first paint) inside `src/app/(marketing)/layout.tsx` fading over an SSR `ScenePoster`. Because no artist GLB was delivered prior to Phase 4, render a clearly labelled 6-part procedural ESP32-class placeholder (`pcb`, `mcu`, `antenna`, `headers`, `sensor`, `battery`) behind `HERO_OBJECT` / `HERO_ASSET_CONFIG` in `src/components/scene/scene.config.ts`.
+- **Consequences**: First paint and LCP are never blocked by WebGL, and the final human-authored GLB can drop in via `scene.config.ts` with zero engine rewrite.
+
+## ADR-014: Lazy `@react-three/rapier` Physics Confined to Scenes 4 & 5 Only
+- **Status**: Accepted
+- **Decision**: Load `@react-three/rapier` via `React.lazy` inside an isolated error boundary strictly when `activeSceneId` is `"customization"` (Scene 4) or `"marketplace"` (Scene 5) on High/Medium tiers. Fixed `1/60` timestep, cuboid colliders only, sleeping enabled, deterministic `physicsResetNonce` re-seed on re-entry/reset, and full keyboard/screen-reader UI controls.
+- **Consequences**: Zero Rapier WASM overhead on initial load, zero physics on Low/Static tiers, and zero GPU geometry leaks when transitioning back to kinematic scenes.
+
+## ADR-015: Route-Scoped CSP Loosening for WebGL/WASM on `/` Only
+- **Status**: Accepted
+- **Decision**: Keep strict CSP on all non-marketing routes (`/dev/*`, `/shop/*`, `/account/*`, `/admin/*`, `/api/*`). Enable `allow3dWasm: true` (`'wasm-unsafe-eval'` in `script-src`, `worker-src 'self' blob:`, `connect-src ... blob: data:`) strictly when `pathname === "/"` in `src/lib/supabase/middleware.ts`.
+- **Consequences**: Rapier WASM and future Draco/KTX2 workers run cleanly on the 3D homepage without weakening CSP on transactional or admin routes.
+
+## ADR-016: Zero-3D `src/lib/scene-preferences.ts` for Shared Footer `"Reduce 3D"` Toggle
+- **Status**: Accepted
+- **Decision**: Store the non-sensitive `madmyth:reduce-3d` preference helpers in `src/lib/scene-preferences.ts` with zero 3D dependencies so `Footer` (`src/components/layout/footer.tsx`) can render `<Reduce3dToggle />` without violating ESLint 3D isolation rules or pulling WebGL code into `ShopShell` / `DashboardShell`.
+- **Consequences**: Visitors can toggle `"Reduce 3D"` from the footer with immediate persistence across reloads while non-marketing bundles remain 100% free of 3D libraries.
+

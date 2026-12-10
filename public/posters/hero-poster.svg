@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none" role="img" aria-label="MADMYTH ESP32-class development board placeholder technical poster">
+  <!-- PLACEHOLDER POSTER: Replaced by procedural 3D render capture in CP3/CP5 and final artist render post-Phase 4 -->
+  <rect width="1600" height="900" fill="#0B0B0C" />
+
+  <!-- Subtle bench drafting grid -->
+  <g stroke="#2A2A2E" stroke-opacity="0.32" stroke-width="1">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600" />
+    <path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900" />
+  </g>
+
+  <!-- Warm lamp radial falloff centered behind hero board (right-of-center framing) -->
+  <defs>
+    <radialGradient id="benchLamp" cx="65%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#FFE7C7" stop-opacity="0.12" />
+      <stop offset="55%" stop-color="#1A1A1D" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#benchLamp)" />
+
+  <!-- Isometric ESP32-class PCB silhouette (right-of-center so hero text breathes on left) -->
+  <g transform="translate(1030, 455)">
+    <!-- Soft contact shadow -->
+    <ellipse cx="0" cy="142" rx="235" ry="52" fill="#050506" fill-opacity="0.82" />
+
+    <!-- PCB substrate -->
+    <polygon points="-220,10 15,-125 220,-8 -15,128" fill="#121214" stroke="#2A2A2E" stroke-width="2" />
+    <polygon points="-220,10 -15,128 -15,146 -220,28" fill="#0E0E10" stroke="#2A2A2E" stroke-width="1.5" />
+    <polygon points="-15,128 220,-8 220,10 -15,146" fill="#17171A" stroke="#2A2A2E" stroke-width="1.5" />
+
+    <!-- Copper trace hairlines -->
+    <g stroke="#9B7B44" stroke-opacity="0.55" stroke-width="1.5">
+      <polyline points="-120,18 -40,-28 22,8" fill="none" />
+      <polyline points="-102,28 -28,-14 34,20" fill="none" />
+      <polyline points="-84,38 -16,-2 46,32" fill="none" />
+    </g>
+
+    <!-- RF Shield Can (MCU) -->
+    <polygon points="-68,-12 22,-64 102,-18 12,34" fill="#2A2D33" stroke="#AEB3BC" stroke-opacity="0.55" stroke-width="1.5" />
+    <polygon points="-68,-12 12,34 12,56 -68,10" fill="#1E2025" stroke="#2A2A2E" stroke-width="1.2" />
+    <polygon points="12,34 102,-18 102,4 12,56" fill="#353942" stroke="#2A2A2E" stroke-width="1.2" />
+
+    <!-- PCB Meander Antenna -->
+    <g stroke="#C8A45D" stroke-width="2.5" stroke-linecap="square" fill="none">
+      <polyline points="62,-74 88,-89 102,-81 76,-66 90,-58 116,-73 130,-65 104,-50 118,-42 144,-57" />
+    </g>
+
+    <!-- Gold Header Pin Rows -->
+    <g fill="#C8A45D">
+      <circle cx="-175" cy="14" r="4" />
+      <circle cx="-153" cy="27" r="4" />
+      <circle cx="-131" cy="40" r="4" />
+      <circle cx="-109" cy="53" r="4" />
+      <circle cx="-87" cy="66" r="4" />
+      <circle cx="-65" cy="79" r="4" />
+      <circle cx="-43" cy="92" r="4" />
+      <circle cx="-21" cy="105" r="4" />
+
+      <circle cx="14" cy="-96" r="4" />
+      <circle cx="36" cy="-83" r="4" />
+      <circle cx="58" cy="-70" r="4" />
+      <circle cx="80" cy="-57" r="4" />
+      <circle cx="102" cy="-44" r="4" />
+      <circle cx="124" cy="-31" r="4" />
+      <circle cx="146" cy="-18" r="4" />
+      <circle cx="168" cy="-5" r="4" />
+    </g>
+
+    <!-- Sensor Daughter Module -->
+    <polygon points="-145,-10 -95,-39 -52,-14 -102,15" fill="#1A1A1D" stroke="#A8A296" stroke-opacity="0.4" stroke-width="1.2" />
+    <circle cx="-98" cy="-12" r="9" fill="#0B0B0C" stroke="#C8A45D" stroke-width="1.5" />
+
+    <!-- ONE Signal Orange Tactile Boot Switch (Accent Part) -->
+    <polygon points="-112,35 -86,20 -64,33 -90,48" fill="#FF5A1F" stroke="#FF7A3D" stroke-width="1.2" />
+    <polygon points="-112,35 -90,48 -90,58 -112,45" fill="#C94112" />
+    <polygon points="-90,48 -64,33 -64,43 -90,58" fill="#E34C18" />
+
+    <!-- USB-C Shell -->
+    <polygon points="-195,-14 -168,-30 -142,-15 -169,1" fill="#AEB3BC" fill-opacity="0.85" stroke="#F3EEE4" stroke-opacity="0.35" stroke-width="1" />
+
+    <!-- Dimension callout hairlines -->
+    <g stroke="#A8A296" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4">
+      <line x1="102" y1="-18" x2="215" y2="-85" />
+      <line x1="-88" y1="42" x2="-195" y2="108" />
+    </g>
+    <text x="224" y="-82" fill="#A8A296" font-family="monospace" font-size="11" letter-spacing="1.4">MCU · RF SHIELD</text>
+    <text x="-310" y="114" fill="#FF5A1F" font-family="monospace" font-size="11" letter-spacing="1.4">BOOT · SIGNAL</text>
+  </g>
+</svg>

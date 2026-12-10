@@ -16,7 +16,16 @@ function isProtectedAccountPath(pathname: string): boolean {
   return pathname === ACCOUNT_PATH_PREFIX || pathname.startsWith(`${ACCOUNT_PATH_PREFIX}/`);
 }
 
-function applyCspHeaders(response: NextResponse, nonce: string, supabaseUrl?: string): void {
+function isMarketing3dPath(pathname: string): boolean {
+  return pathname === "/";
+}
+
+function applyCspHeaders(
+  response: NextResponse,
+  nonce: string,
+  pathname: string,
+  supabaseUrl?: string,
+): void {
   let supabaseOrigin: string | undefined;
   if (supabaseUrl) {
     try {
@@ -29,7 +38,7 @@ function applyCspHeaders(response: NextResponse, nonce: string, supabaseUrl?: st
   const csp = buildCspPolicy({
     nonce,
     supabaseOrigin,
-    allow3dWasm: false,
+    allow3dWasm: isMarketing3dPath(pathname),
     reportOnly: true,
   });
 
@@ -92,7 +101,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
         "Cache-Control": "no-store, private",
       },
     });
-    applyCspHeaders(blocked, nonce, supabaseUrl);
+    applyCspHeaders(blocked, nonce, pathname, supabaseUrl);
     return blocked;
   }
 
@@ -104,10 +113,10 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
         "Cache-Control": "no-store, private",
       },
     });
-    applyCspHeaders(blocked, nonce, supabaseUrl);
+    applyCspHeaders(blocked, nonce, pathname, supabaseUrl);
     return blocked;
   }
 
-  applyCspHeaders(supabaseResponse, nonce, supabaseUrl);
+  applyCspHeaders(supabaseResponse, nonce, pathname, supabaseUrl);
   return supabaseResponse;
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/layout/primitives";
+import { Reduce3dToggle } from "@/components/layout/reduce-3d-toggle";
 import { SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -105,13 +106,16 @@ export function Footer({ surface = "dark", className, ...props }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-mono-data text-muted-foreground">
             © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <p className="text-mono-data text-muted-foreground">
-            No loose wires. Manual UPI confirmation on MVP orders.
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-mono-data text-muted-foreground">
+              No loose wires. Manual UPI confirmation on MVP orders.
+            </p>
+            <Reduce3dToggle />
+          </div>
         </div>
       </Container>
     </footer>

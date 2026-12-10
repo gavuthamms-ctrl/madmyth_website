@@ -1,6 +1,6 @@
 # MADMYTH 3D & Visual Asset Requirements (Phase 4 Handoff Brief)
 
-> **Scope Note (Phase 3):** This document is the production handoff specification for a human 3D artist / CAD engineer. No 3D models, HDRIs, or raster renders are generated in Phase 3.
+> **Phase 4 Status (Active Placeholder):** Because no final human-authored GLB was supplied prior to Phase 4, the homepage mounts a clearly labelled procedural placeholder board (`src/components/scene/HeroObject.tsx`, `HERO_ASSET_CONFIG.sourceMode = "procedural-placeholder"`) implementing the exact 6 named sub-part nodes below, plus 8 procedural placeholder static posters (`public/posters/scene-*.png`, `45 KB – 102 KB` each). Drop in the artist GLB and final posters per `docs/design/SCENE_CONFIG_GUIDE.md` with zero engine rewrite.
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **File:** `public/models/hero-board.glb` (desktop) and `public/models/hero-board-mobile.glb` (optional LOD)
 - **Originality Requirement:** **100% original industrial design.** Do NOT trace, scan, or copy any commercial ESP32 DevKit, Arduino, Raspberry Pi, or competitor board silkscreen or outline.
-- **Swappability Contract:** Phase 4 mounts the hero model via `HERO_OBJECT` in `src/config/scene.config.ts`. Keeping the exact named scene graph nodes below guarantees any future board revision drops in cleanly.
+- **Swappability Contract:** Phase 4 mounts the hero model via `HERO_OBJECT` in `src/components/scene/scene.config.ts`. Keeping the exact named scene graph nodes below guarantees any future board revision drops in cleanly.
 
 ### 1.1 Required Named Mesh Nodes (Exact Case-Sensitive Names)
 

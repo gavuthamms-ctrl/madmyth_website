@@ -983,3 +983,13 @@ Production security review completed
 
 Recommended security baseline
 
+---
+
+### Phase 4 Addendum — Route-Scoped CSP & 3D Asset Security
+
+- **Route-Scoped WebGL / WASM CSP:** `src/lib/security/csp.ts` and `src/lib/supabase/middleware.ts` enable `allow3dWasm: true` (`'wasm-unsafe-eval'` in `script-src`, `worker-src 'self' blob:`, and `blob: data:` in `connect-src`) **strictly on `pathname === "/"`** (marketing homepage only). All commerce, auth, account, admin, and API routes retain the strict baseline CSP without `'wasm-unsafe-eval'`.
+- **Same-Origin 3D Asset & Decoder Hygiene:** `isSafeSameOriginAssetPath()` in `src/components/scene/scene.config.ts` and `resolveHeroAsset()` in `src/components/scene/loaders/assetLoader.ts` reject external origins, protocol-relative URLs, and path traversal (`..`). Future Draco / Basis / KTX2 decoders and GLB files must be hosted same-origin under `public/decoders/` and `public/models/`.
+- **Non-Sensitive Client Preference Storage:** The Footer `"Reduce 3D"` switch stores only the boolean flag `"1"` under `madmyth:reduce-3d` in `localStorage` (`src/lib/scene-preferences.ts`). No tokens, session identifiers, or personal data are stored in `localStorage`.
+- **Public Read-Only Homepage Data:** `src/lib/data/homepage.ts` queries only public `is_published = true` rows (`projects`, `components`, `reviews`) via the anonymous Supabase client under RLS, with strict runtime field filtering and zero exposure of supplier cost, margins, or private records.
+
+

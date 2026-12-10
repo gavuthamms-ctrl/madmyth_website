@@ -47,7 +47,7 @@ export function buildCspPolicy({
     supabaseHttp,
     supabaseWs,
     "https://vitals.vercel-insights.com",
-    ...(allow3dWasm ? ["blob:"] : []),
+    ...(allow3dWasm ? ["blob:", "data:"] : []),
   ];
 
   const imgSrc = ["'self'", "data:", supabaseHttp, ...(allow3dWasm ? ["blob:"] : [])];

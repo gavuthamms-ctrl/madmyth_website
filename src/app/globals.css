@@ -194,6 +194,14 @@
     max-width: var(--mm-prose-max);
   }
 
+  .z-base {
+    z-index: var(--mm-z-base);
+  }
+
+  .z-sticky {
+    z-index: var(--mm-z-sticky);
+  }
+
   .z-header {
     z-index: var(--mm-z-header);
   }
@@ -216,6 +224,16 @@
 
   .z-tooltip {
     z-index: var(--mm-z-tooltip);
+  }
+
+  /* Permitted single subtle vignette for the Phase 4 3D scene stage */
+  .mm-scene-vignette {
+    background: radial-gradient(
+      ellipse at 65% 45%,
+      transparent 38%,
+      color-mix(in srgb, var(--mm-ink-950) 78%, transparent) 82%,
+      var(--mm-ink-950) 100%
+    );
   }
 }
 
