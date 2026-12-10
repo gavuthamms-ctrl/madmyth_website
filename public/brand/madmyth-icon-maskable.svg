@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Full-bleed dark bench surface with 80% safe-zone inner monogram for maskable PWA icons -->
+  <rect width="512" height="512" fill="#0B0B0C" />
+  <g transform="translate(106, 106) scale(6.25)">
+    <path
+      d="M6 40V11.5L11.5 6H15L24 19.5L33 6H36.5L42 11.5V40H35.5V16.8L25.6 31.2H22.4L12.5 16.8V40H6Z"
+      fill="#F3EEE4"
+    />
+    <rect x="21.5" y="35" width="5" height="5" rx="1" fill="#FF5A1F" />
+  </g>
+</svg>

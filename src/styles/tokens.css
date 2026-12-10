@@ -1,11 +1,13 @@
 /* ==========================================================================
-   MADMYTH Design System Tokens (§4)
-   Dark-first "Late-Night Engineer's Bench" palette.
-   Zero hardcoded hex values permitted inside application components.
+   MADMYTH Design System Tokens (Single Source of Truth)
+   Visual concept: late-night engineer's bench lit by one warm lamp.
+   Dark-first surfaces, hairline 1px rules, single signal accent.
+   Zero hardcoded hex values permitted outside this file, brand-tokens.ts,
+   and static SVG files in public/brand/.
    ========================================================================== */
 
 :root {
-  /* Core Surfaces & Ink (60-30-10 discipline) */
+  /* Core Palette (60-30-10 discipline) */
   --mm-ink-950: #0b0b0c;
   --mm-ink-900: #121214;
   --mm-ink-800: #1a1a1d;
@@ -13,48 +15,108 @@
   --mm-cream-50: #f3eee4;
   --mm-cream-400: #a8a296;
 
-  /* Single Signal Accent (10% — primary CTAs & focus rings only) */
+  /* Single Signal Accent (at most 1-2 focal uses per viewport) */
   --mm-signal: #ff5a1f;
   --mm-signal-hover: #ff7a3d;
+  --mm-signal-text: #ff5a1f;
 
-  /* Functional Status Colors (always paired with explicit text labels) */
+  /* Solid Overlay (glassmorphism / backdrop-blur strictly prohibited) */
+  --mm-overlay: rgba(11, 11, 12, 0.84);
+
+  /* Functional Status Colors (dark surfaces — always paired with label + icon) */
   --mm-success: #3ddc97;
   --mm-warning: #ffb020;
   --mm-danger: #ff4d4d;
   --mm-info: #6aa8ff;
 
-  /* Spacing Scale (4px base grid) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-20: 5rem;
-  --space-24: 6rem;
+  /* Light Cream Surface Palette (used ONLY inside [data-surface="light"] / <LightSection />) */
+  --mm-cream-surface: #f3eee4;
+  --mm-cream-elevated: #eae4d8;
+  --mm-cream-line: #cfc8bc;
+  --mm-ink-muted-on-cream: #524f49;
+  --mm-signal-on-cream: #9e2d06;
+  --mm-success-on-cream: #095938;
+  --mm-warning-on-cream: #734400;
+  --mm-danger-on-cream: #9b1c15;
+  --mm-info-on-cream: #1b43b8;
 
-  /* Radii Rules (strictly 4px / 8px / 999px) */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-pill: 999px;
+  /* Status Chip Semantic Tokens (Dark Surface Defaults) */
+  --mm-status-neutral-fg: var(--mm-cream-400);
+  --mm-status-neutral-bg: var(--mm-ink-800);
+  --mm-status-neutral-border: var(--mm-line);
 
-  /* Motion Tokens */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 150ms;
-  --dur-base: 260ms;
-  --dur-slow: 480ms;
+  --mm-status-signal-fg: var(--mm-signal);
+  --mm-status-signal-bg: rgba(255, 90, 31, 0.12);
+  --mm-status-signal-border: rgba(255, 90, 31, 0.45);
 
-  /* Touch Target Minimum (WCAG 2.1 AA / Mobile Ergonomics) */
-  --touch-target: 44px;
+  --mm-status-success-fg: var(--mm-success);
+  --mm-status-success-bg: rgba(61, 220, 151, 0.12);
+  --mm-status-success-border: rgba(61, 220, 151, 0.4);
 
-  /* Semantic Aliases for shadcn/ui Compatibility */
+  --mm-status-warning-fg: var(--mm-warning);
+  --mm-status-warning-bg: rgba(255, 176, 32, 0.12);
+  --mm-status-warning-border: rgba(255, 176, 32, 0.42);
+
+  --mm-status-danger-fg: var(--mm-danger);
+  --mm-status-danger-bg: rgba(255, 77, 77, 0.12);
+  --mm-status-danger-border: rgba(255, 77, 77, 0.42);
+
+  --mm-status-info-fg: var(--mm-info);
+  --mm-status-info-bg: rgba(106, 168, 255, 0.12);
+  --mm-status-info-border: rgba(106, 168, 255, 0.42);
+
+  /* Spacing Scale (4px base unit: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192) */
+  --mm-space-1: 0.25rem; /* 4px */
+  --mm-space-2: 0.5rem; /* 8px */
+  --mm-space-3: 0.75rem; /* 12px */
+  --mm-space-4: 1rem; /* 16px */
+  --mm-space-6: 1.5rem; /* 24px */
+  --mm-space-8: 2rem; /* 32px */
+  --mm-space-12: 3rem; /* 48px */
+  --mm-space-16: 4rem; /* 64px */
+  --mm-space-24: 6rem; /* 96px */
+  --mm-space-32: 8rem; /* 128px */
+  --mm-space-48: 12rem; /* 192px */
+
+  /* Radii Scale (strictly 4px inputs/chips, 8px cards, 999px pills) */
+  --mm-radius-sm: 4px;
+  --mm-radius-md: 8px;
+  --mm-radius-pill: 999px;
+
+  /* Border Width (hairline separation only — no shadows) */
+  --mm-border-width: 1px;
+
+  /* Layout, Container & Grid */
+  --mm-container-max: 1440px;
+  --mm-gutter-mobile: 1.5rem; /* 24px */
+  --mm-gutter-desktop: 3rem; /* 48px */
+  --mm-prose-max: 65ch;
+
+  /* Z-Index Scale */
+  --mm-z-base: 0;
+  --mm-z-sticky: 20;
+  --mm-z-header: 40;
+  --mm-z-dropdown: 50;
+  --mm-z-overlay: 60;
+  --mm-z-modal: 70;
+  --mm-z-toast: 80;
+  --mm-z-tooltip: 90;
+
+  /* Motion Tokens (transform & opacity only) */
+  --mm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mm-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --mm-dur-fast: 150ms;
+  --mm-dur-base: 300ms;
+  --mm-dur-slow: 700ms;
+
+  /* Touch Target Minimum (WCAG 2.2 AA mobile ergonomics) */
+  --mm-touch-target: 44px;
+
+  /* Semantic Surface Aliases (Dark Workbench Default) */
   --background: var(--mm-ink-950);
   --foreground: var(--mm-cream-50);
+  --surface: var(--mm-ink-900);
+  --surface-elevated: var(--mm-ink-800);
   --card: var(--mm-ink-900);
   --card-foreground: var(--mm-cream-50);
   --popover: var(--mm-ink-900);
@@ -72,4 +134,56 @@
   --border: var(--mm-line);
   --input: var(--mm-line);
   --ring: var(--mm-signal);
+}
+
+/* ==========================================================================
+   Scoped Light Cream Surface
+   Permitted ONLY inside <LightSection /> (Components marketplace & long-form reading).
+   Re-calibrates text, borders, and functional status tokens to maintain >= 4.5:1 AA.
+   ========================================================================== */
+[data-surface="light"] {
+  color-scheme: light;
+
+  --background: var(--mm-cream-surface);
+  --foreground: var(--mm-ink-950);
+  --surface: var(--mm-cream-elevated);
+  --surface-elevated: var(--mm-cream-surface);
+  --card: var(--mm-cream-elevated);
+  --card-foreground: var(--mm-ink-950);
+  --popover: var(--mm-cream-surface);
+  --popover-foreground: var(--mm-ink-950);
+  --secondary: var(--mm-cream-elevated);
+  --secondary-foreground: var(--mm-ink-950);
+  --muted: var(--mm-cream-elevated);
+  --muted-foreground: var(--mm-ink-muted-on-cream);
+  --accent: var(--mm-cream-elevated);
+  --accent-foreground: var(--mm-ink-950);
+  --border: var(--mm-cream-line);
+  --input: var(--mm-cream-line);
+
+  --mm-signal-text: var(--mm-signal-on-cream);
+
+  --mm-status-neutral-fg: var(--mm-ink-muted-on-cream);
+  --mm-status-neutral-bg: var(--mm-cream-elevated);
+  --mm-status-neutral-border: var(--mm-cream-line);
+
+  --mm-status-signal-fg: var(--mm-signal-on-cream);
+  --mm-status-signal-bg: rgba(158, 45, 6, 0.08);
+  --mm-status-signal-border: rgba(158, 45, 6, 0.35);
+
+  --mm-status-success-fg: var(--mm-success-on-cream);
+  --mm-status-success-bg: rgba(9, 89, 56, 0.08);
+  --mm-status-success-border: rgba(9, 89, 56, 0.35);
+
+  --mm-status-warning-fg: var(--mm-warning-on-cream);
+  --mm-status-warning-bg: rgba(115, 68, 0, 0.08);
+  --mm-status-warning-border: rgba(115, 68, 0, 0.35);
+
+  --mm-status-danger-fg: var(--mm-danger-on-cream);
+  --mm-status-danger-bg: rgba(155, 28, 21, 0.08);
+  --mm-status-danger-border: rgba(155, 28, 21, 0.35);
+
+  --mm-status-info-fg: var(--mm-info-on-cream);
+  --mm-status-info-bg: rgba(27, 67, 184, 0.08);
+  --mm-status-info-border: rgba(27, 67, 184, 0.35);
 }

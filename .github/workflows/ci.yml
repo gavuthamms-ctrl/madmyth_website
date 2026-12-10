@@ -41,6 +41,9 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Enforce design tokens & WCAG contrast
+        run: npm run check:tokens && npm run check:contrast
+
       - name: Run ESLint
         run: npm run lint
 

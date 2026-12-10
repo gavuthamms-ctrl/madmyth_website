@@ -3,12 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("animate-pulse rounded-[var(--radius-sm)] bg-ink-800", className)}
-      {...props}
-    />
-  );
+  return <div className={cn("animate-pulse rounded-sm bg-muted", className)} {...props} />;
 }
 
 export { Skeleton };

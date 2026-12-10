@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="MADMYTH monogram">
+  <!--
+    MADMYTH Compact "M" Monogram (Hand-built geometric vector)
+    48x48 grid, 4px base unit, 45-degree chamfered PCB-trace shoulders,
+    single registration pad at base center (optional signal accent slot).
+  -->
+  <path
+    d="M6 40V11.5L11.5 6H15L24 19.5L33 6H36.5L42 11.5V40H35.5V16.8L25.6 31.2H22.4L12.5 16.8V40H6Z"
+    fill="#F3EEE4"
+  />
+  <rect x="21.5" y="35" width="5" height="5" rx="1" fill="#FF5A1F" />
+</svg>

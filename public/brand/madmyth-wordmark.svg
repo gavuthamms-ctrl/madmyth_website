@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 40" fill="none" role="img" aria-label="MADMYTH wordmark">
+  <!--
+    MADMYTH Engineered Geometric Grotesk Wordmark (Hand-built vector paths)
+    Cap height: 28px (y=6..34), stroke weight: 4.5px, tight -0.03em tracking.
+    Single signal registration pad at terminal baseline.
+  -->
+  <g fill="#F3EEE4">
+    <!-- M -->
+    <path d="M4 34V8.5L6.5 6H9.8L17.5 18.2L25.2 6H28.5L31 8.5V34H26.4V14.2L18.8 25.8H16.2L8.6 14.2V34H4Z" />
+    <!-- A -->
+    <path d="M36.5 34L47.2 6H52.3L63 34H58L55.5 27.2H44L41.5 34H36.5ZM45.6 22.9H53.9L49.75 11.4L45.6 22.9Z" />
+    <!-- D -->
+    <path d="M68 34V6H78.8C86.7 6 91.5 10.7 91.5 20C91.5 29.3 86.7 34 78.8 34H68ZM72.7 29.7H78.5C83.7 29.7 86.7 26.6 86.7 20C86.7 13.4 83.7 10.3 78.5 10.3H72.7V29.7Z" />
+    <!-- M -->
+    <path d="M98 34V8.5L100.5 6H103.8L111.5 18.2L119.2 6H122.5L125 8.5V34H120.4V14.2L112.8 25.8H110.2L102.6 14.2V34H98Z" />
+    <!-- Y -->
+    <path d="M139.2 34V22.6L129 6H134.4L141.6 18.2L148.8 6H154.2L144 22.6V34H139.2Z" />
+    <!-- T -->
+    <path d="M167.2 34V10.4H157.5V6H181.6V10.4H171.9V34H167.2Z" />
+    <!-- H -->
+    <path d="M187.5 34V6H192.2V17.7H206.3V6H211V34H206.3V22H192.2V34H187.5Z" />
+  </g>
+  <!-- Single engineered registration pad (signal accent slot) -->
+  <rect x="219" y="29" width="5" height="5" rx="1" fill="#FF5A1F" />
+</svg>

@@ -6,10 +6,10 @@ import { SITE_CONFIG } from "@/config/site";
 export default function NotFoundPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center px-6 py-16">
-      <p className="font-mono text-xs tracking-[0.2em] text-signal uppercase">404 · Not Found</p>
-      <h1 className="type-h1 mt-3 text-cream-50">Page not found</h1>
-      <p className="type-body mt-4 text-cream-400">
-        The resource you requested does not exist on {SITE_CONFIG.name} or is unavailable in this
+      <p className="text-label text-signal">404 · Open Circuit</p>
+      <h1 className="text-h1 mt-3 text-cream-50">Page not found</h1>
+      <p className="text-body measure-body mt-4 text-cream-400">
+        The route you requested is not wired on {SITE_CONFIG.name} or is unavailable in this
         environment.
       </p>
       <div className="mt-8">

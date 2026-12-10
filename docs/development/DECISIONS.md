@@ -38,3 +38,28 @@ Key engineering decisions frozen during Phase 1 and Phase 2. Do not reverse with
 - **Status**: Accepted
 - **Decision**: `tsconfig.json` enables `strict`, `noImplicitAny`, `strictNullChecks`, and `noUncheckedIndexedAccess`. `exactOptionalPropertyTypes` is intentionally omitted because Radix UI, `react-hook-form`, and Next.js route prop types emit incompatibilities with strict optional undefined assignment.
 - **Consequences**: Keeps strict null and indexed-access safety without forcing unsafe type casts around third-party UI primitives.
+
+## ADR-008: Single Canonical `StatusChip` Across All 5 Domains
+- **Status**: Accepted
+- **Decision**: All 40 domain statuses (`Order`, `Quotation`, `Custom Request`, `Stock`, `Manual UPI Payment`) are strictly typed in `src/types/status.ts` and mapped once in `STATUS_CONFIG_MAP` inside `src/components/ui/status-chip.tsx`. Every status renders both a text label and a Lucide icon (1.5px stroke).
+- **Consequences**: Eliminates inconsistent badge colors or missing icon cues across Phases 3–10, and guarantees unit-tested coverage for every domain state.
+
+## ADR-009: Motion Library Ownership Split (Framer Motion UI vs Phase 4 3D/Scroll)
+- **Status**: Accepted
+- **Decision**: `framer-motion` owns all standard UI micro-interactions via `<MotionProvider>` (`MotionConfig reducedMotion="user"`) and `src/lib/motion/variants.ts`, animating only `transform` and `opacity`. `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, `gsap`, and `lenis` remain strictly confined to Phase 4 `(marketing)` / `src/components/scene/*`.
+- **Consequences**: Prevents competing animation loops and keeps commerce/account/admin bundles free of 3D libraries (`0` matches in `.next/static/`).
+
+## ADR-010: Automated Design Token & Contrast Enforcement in ESLint & CI
+- **Status**: Accepted
+- **Decision**: A custom ESLint rule (`madmyth/no-design-token-violations` in `eslint.config.mjs`) paired with `scripts/check-design-tokens.mjs` and `scripts/contrast-audit.mjs` enforces zero hardcoded hex/rgb values, zero `shadow-*`, zero `backdrop-blur`, zero arbitrary `tracking-[...]`/`rounded-[...]`, zero unauthorized gradients, and `>= 4.5:1` WCAG AA contrast across all 43 token pairs.
+- **Consequences**: Prevents visual regressions automatically in local dev and CI without relying on manual PR inspection alone.
+
+## ADR-011: Scoped `<LightSection />` Policy (`[data-surface="light"]`)
+- **Status**: Accepted
+- **Decision**: MADMYTH is dark-first (`ink-950` / `ink-900`). Light warm cream surfaces (`#F3EEE4` / `#EAE4D8`) are activated ONLY via `<LightSection />` (`data-surface="light"`), permitted strictly for the Components marketplace and long-form reading. All foreground and status chip tokens automatically remap to AA-calibrated `*-on-cream` tokens inside `[data-surface="light"]`.
+- **Consequences**: Preserves the bench-lamp identity while giving high-density BOM tables and reading pages optimal legibility without duplicating component variants.
+
+## ADR-012: Hairline Separation (Zero Drop Shadows, Zero Glassmorphism)
+- **Status**: Accepted
+- **Decision**: Elevated surfaces, cards, popovers, dialogs, and drawers are separated strictly with 1px hairline borders (`border-border` / `--mm-line`) and solid fixed-opacity scrims (`bg-overlay` / `--mm-overlay`). `shadow-*` and `backdrop-blur-*` are prohibited across the codebase.
+- **Consequences**: Keeps rendering crisp and fast on low-end mobile GPUs while maintaining the technical drafting-instrument aesthetic.

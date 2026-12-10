@@ -1,13 +1,11 @@
-import { notFound } from "next/navigation";
-
-import { DevUiShowcase } from "@/components/layout/dev-ui-showcase";
+import { notFound, redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export default function DevUiPage() {
+export default function DevUiAliasPage() {
   if (process.env.NODE_ENV === "production") {
     notFound();
   }
 
-  return <DevUiShowcase />;
+  redirect("/dev/design-system");
 }

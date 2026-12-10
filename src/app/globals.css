@@ -2,6 +2,14 @@
 @import "../styles/tokens.css";
 
 @theme inline {
+  /* Breakpoints (Design System §4.1) */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Core Brand Palette */
   --color-ink-950: var(--mm-ink-950);
   --color-ink-900: var(--mm-ink-900);
   --color-ink-800: var(--mm-ink-800);
@@ -10,14 +18,45 @@
   --color-cream-400: var(--mm-cream-400);
   --color-signal: var(--mm-signal);
   --color-signal-hover: var(--mm-signal-hover);
+  --color-signal-text: var(--mm-signal-text);
+  --color-overlay: var(--mm-overlay);
 
+  /* Functional Palette */
   --color-success: var(--mm-success);
   --color-warning: var(--mm-warning);
   --color-danger: var(--mm-danger);
   --color-info: var(--mm-info);
 
+  /* Semantic Status Chip Tokens (Dark & LightSection-aware) */
+  --color-status-neutral-fg: var(--mm-status-neutral-fg);
+  --color-status-neutral-bg: var(--mm-status-neutral-bg);
+  --color-status-neutral-border: var(--mm-status-neutral-border);
+
+  --color-status-signal-fg: var(--mm-status-signal-fg);
+  --color-status-signal-bg: var(--mm-status-signal-bg);
+  --color-status-signal-border: var(--mm-status-signal-border);
+
+  --color-status-success-fg: var(--mm-status-success-fg);
+  --color-status-success-bg: var(--mm-status-success-bg);
+  --color-status-success-border: var(--mm-status-success-border);
+
+  --color-status-warning-fg: var(--mm-status-warning-fg);
+  --color-status-warning-bg: var(--mm-status-warning-bg);
+  --color-status-warning-border: var(--mm-status-warning-border);
+
+  --color-status-danger-fg: var(--mm-status-danger-fg);
+  --color-status-danger-bg: var(--mm-status-danger-bg);
+  --color-status-danger-border: var(--mm-status-danger-border);
+
+  --color-status-info-fg: var(--mm-status-info-fg);
+  --color-status-info-bg: var(--mm-status-info-bg);
+  --color-status-info-border: var(--mm-status-info-border);
+
+  /* Semantic Surface & shadcn Aliases (Surface-aware) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -36,24 +75,36 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* Typography */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-pill: var(--radius-pill);
+  /* Non-circular Radii Scale (4px / 8px / 999px) */
+  --radius-sm: var(--mm-radius-sm);
+  --radius-md: var(--mm-radius-md);
+  --radius-pill: var(--mm-radius-pill);
+
+  /* Motion Curves & Durations */
+  --ease-mm-out: var(--mm-ease-out);
+  --ease-mm-inout: var(--mm-ease-inout);
+  --transition-duration-fast: var(--mm-dur-fast);
+  --transition-duration-base: var(--mm-dur-base);
+  --transition-duration-slow: var(--mm-dur-slow);
+
+  /* Container Max Width */
+  --container-site: var(--mm-container-max);
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background-color: var(--mm-ink-950);
-    color: var(--mm-cream-50);
+    background-color: var(--background);
+    color: var(--foreground);
   }
 
   body {
-    background-color: var(--mm-ink-950);
-    color: var(--mm-cream-50);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -61,7 +112,7 @@
   }
 
   * {
-    border-color: var(--mm-line);
+    border-color: var(--border);
   }
 
   :focus-visible {
@@ -70,50 +121,101 @@
   }
 }
 
+/* ==========================================================================
+   Fluid Typography Scale & Measure Utilities (Design System §4.1)
+   ========================================================================== */
 @layer utilities {
-  .type-display {
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
+  .text-display-xl {
+    font-size: clamp(3.25rem, 8.5vw, 9rem);
     line-height: 1.02;
     letter-spacing: -0.04em;
     font-weight: 600;
     text-wrap: balance;
   }
 
-  .type-h1 {
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    line-height: 1.08;
+  .text-display-l {
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .text-h1 {
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    line-height: 1.12;
     letter-spacing: -0.03em;
     font-weight: 600;
     text-wrap: balance;
   }
 
-  .type-h2 {
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  .text-h2 {
+    font-size: clamp(1.625rem, 2.4vw, 2.25rem);
     line-height: 1.15;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     font-weight: 600;
   }
 
-  .type-h3 {
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    font-weight: 600;
+  .text-h3 {
+    font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    font-weight: 500;
   }
 
-  .type-body {
-    font-size: clamp(0.9375rem, 1vw, 1.0625rem);
-    line-height: 1.6;
+  .text-body-l {
+    font-size: clamp(1.125rem, 1.25vw, 1.25rem);
+    line-height: 1.55;
+    font-weight: 400;
   }
 
-  .type-small {
-    font-size: 0.875rem;
-    line-height: 1.5;
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.55;
+    font-weight: 400;
   }
 
-  .type-mono {
+  .text-label {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .text-mono-data {
     font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
     font-variant-numeric: tabular-nums;
+  }
+
+  .measure-body {
+    max-width: var(--mm-prose-max);
+  }
+
+  .z-header {
+    z-index: var(--mm-z-header);
+  }
+
+  .z-dropdown {
+    z-index: var(--mm-z-dropdown);
+  }
+
+  .z-overlay {
+    z-index: var(--mm-z-overlay);
+  }
+
+  .z-modal {
+    z-index: var(--mm-z-modal);
+  }
+
+  .z-toast {
+    z-index: var(--mm-z-toast);
+  }
+
+  .z-tooltip {
+    z-index: var(--mm-z-tooltip);
   }
 }
 

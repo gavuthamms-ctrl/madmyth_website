@@ -6,17 +6,17 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] text-sm font-medium transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium transition-colors duration-fast ease-mm-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-signal text-ink-950 hover:bg-signal-hover",
+        primary: "bg-signal text-ink-950 hover:bg-signal-hover active:bg-signal",
         secondary:
-          "border border-line bg-ink-800 text-cream-50 hover:border-cream-400/50 hover:bg-ink-900",
-        ghost: "text-cream-50 hover:bg-ink-800 hover:text-cream-50",
+          "border border-border bg-secondary text-secondary-foreground hover:border-muted-foreground hover:bg-surface active:bg-secondary",
+        ghost: "text-foreground hover:bg-muted active:bg-secondary",
         destructive:
-          "border border-danger/40 bg-danger/15 text-danger hover:bg-danger hover:text-ink-950",
-        link: "min-h-0 px-0 text-cream-50 underline-offset-4 hover:text-signal hover:underline",
+          "border border-status-danger-border bg-status-danger-bg text-status-danger-fg hover:bg-danger hover:text-ink-950",
+        link: "min-h-0 px-0 text-foreground underline-offset-4 hover:text-signal-text hover:underline",
       },
       size: {
         default: "h-11 px-5 py-2.5",

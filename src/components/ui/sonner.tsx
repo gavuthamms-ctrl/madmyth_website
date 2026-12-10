@@ -9,11 +9,10 @@ function Toaster({ ...props }: ToasterProps) {
       className="toaster group"
       toastOptions={{
         classNames: {
-          toast:
-            "group toast rounded-[var(--radius-md)] border border-line bg-ink-900 text-cream-50 shadow-lg",
-          description: "text-cream-400",
-          actionButton: "bg-signal text-ink-950 rounded-[var(--radius-sm)] font-medium",
-          cancelButton: "bg-ink-800 text-cream-50 border border-line rounded-[var(--radius-sm)]",
+          toast: "group toast rounded-md border border-border bg-card text-card-foreground",
+          description: "text-muted-foreground",
+          actionButton: "bg-signal text-ink-950 rounded-sm font-medium",
+          cancelButton: "bg-secondary text-secondary-foreground border border-border rounded-sm",
         },
       }}
       {...props}

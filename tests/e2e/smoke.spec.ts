@@ -54,9 +54,14 @@ test.describe("MADMYTH Phase 2 foundation smoke suite", () => {
     expect(text).not.toContain("<html");
   });
 
-  test("GET /dev/ui returns 404 in production builds", async ({ request }) => {
-    const response = await request.get("/dev/ui");
-    expect(response.status()).toBe(404);
+  test("GET /dev/ui and /dev/design-system return 404 in production builds", async ({
+    request,
+  }) => {
+    const uiResponse = await request.get("/dev/ui");
+    expect(uiResponse.status()).toBe(404);
+
+    const dsResponse = await request.get("/dev/design-system");
+    expect(dsResponse.status()).toBe(404);
   });
 
   test("placeholder homepage has zero horizontal overflow at 360px, 768px, and 1280px", async ({
